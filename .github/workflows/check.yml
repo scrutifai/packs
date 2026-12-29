@@ -1,0 +1,112 @@
+name: Check packs
+
+# This workflow runs code written by strangers: a pack's install.sh, and the tools of the pull request itself.
+# So it uses the pull_request event only (never pull_request_target), a token that can only read, and no secrets.
+# A pull request can change this file and the tools too. Before merging, a maintainer looks at whether the pull
+# request changes anything outside packs/<id>/ and index.json.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The base image ScrutifAI publishes. A pack is built on top of it.
+  BASE_IMAGE: ghcr.io/scrutifai/scrutifai-desktop-base:0.3.2
+  # The full commit id in the repository scrutifai/scrutifai that lib.sh and finish.sh are taken from (release
+  # 0.3.2). They are not in this repository. Every install.sh starts with lib.sh, and
+  # finish.sh is the last build step. A commit id (not a branch name) keeps the two files the same from run to run.
+  # Use the commit the base image above was built from.
+  PRODUCT_COMMIT: "97ca49c2a1e663af72f954bc48e10dac3be817ec"
+
+jobs:
+  format:
+    name: Format of every pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Every pack has the right format and index.json is up to date
+        run: python tools/make_index.py --check
+      - name: Tests of the tools
+        run: python -m unittest discover -s tools
+
+  build:
+    name: Build the changed packs and start their programs
+    if: github.event_name == 'pull_request'
+    needs: format
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # The checkout of a pull request is its merge with the base branch. Depth 2 brings the base commit too
+      # (HEAD^1), which the next step compares with.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Find the pack folders this pull request changes
+        id: changed
+        shell: bash
+        run: |
+          # Folder names come from the pull request. Only names that are pack ids are kept, and they are passed
+          # on in a file, never written into a command.
+          git diff --name-only HEAD^1 HEAD -- packs/ | cut -d/ -f2 \
+            | { grep -E '^[a-z0-9][a-z0-9-]{0,39}$' || true; } | sort -u > "$RUNNER_TEMP/names.txt"
+          : > "$RUNNER_TEMP/changed.txt"
+          while read -r id; do
+            # A pack the pull request deletes has no folder left to build.
+            if [ -f "packs/$id/install.sh" ]; then echo "$id" >> "$RUNNER_TEMP/changed.txt"; fi
+          done < "$RUNNER_TEMP/names.txt"
+          echo "count=$(wc -l < "$RUNNER_TEMP/changed.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          echo "Packs to build:"; cat "$RUNNER_TEMP/changed.txt"
+
+      - name: Get lib.sh and finish.sh from the ScrutifAI repository
+        if: steps.changed.outputs.count != '0'
+        shell: bash
+        run: |
+          if [ "$PRODUCT_COMMIT" = "0000000000000000000000000000000000000000" ]; then
+            echo "::error::PRODUCT_COMMIT in .github/workflows/check.yml is still the placeholder. Set it to a commit id of scrutifai/scrutifai."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/lib"
+          for file in lib.sh finish.sh; do
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/lib/$file" \
+              "https://raw.githubusercontent.com/scrutifai/scrutifai/$PRODUCT_COMMIT/images/packs/$file"
+          done
+
+      - name: Pull the base image
+        if: steps.changed.outputs.count != '0'
+        run: docker pull "$BASE_IMAGE"
+
+      # tools/test-pack.sh builds an image with the pack the way a PC does (install.sh runs here, with the
+      # network, because it downloads the program). Then it starts every program of the pack in a computer with
+      # no network: one with a "window" must show its window, one with a "check" must answer.
+      # A pack that needs one of ScrutifAI's own packs cannot be built here yet: only lib.sh and finish.sh are
+      # taken from the ScrutifAI repository, not its packs.
+      - name: Build each changed pack and start its programs
+        if: steps.changed.outputs.count != '0'
+        shell: bash
+        run: |
+          export LIB_DIR="$RUNNER_TEMP/lib" BASE="$BASE_IMAGE"
+          failed=""
+          while read -r id; do
+            echo "::group::Pack $id"
+            bash tools/test-pack.sh "$id" < /dev/null || failed="$failed $id"
+            echo "::endgroup::"
+          done < "$RUNNER_TEMP/changed.txt"
+          if [ -n "$failed" ]; then
+            echo "::error::These packs did not build or their programs did not start:$failed"
+            exit 1
+          fi

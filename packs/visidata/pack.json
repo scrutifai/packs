@@ -1,0 +1,17 @@
+{
+  "id": "visidata",
+  "name": "VisiData",
+  "summary": "A terminal tool to look through tables and CSV files.",
+  "category": "Maths, statistics and data",
+  "version": "3.0.2",
+  "size_mb": 6,
+  "licence": "GPL-3.0-only",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "VisiData", "command": "vd", "check": "vd --version", "about": "look through tables and CSV files in the terminal"}
+  ]
+}

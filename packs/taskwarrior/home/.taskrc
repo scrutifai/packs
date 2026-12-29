@@ -1,0 +1,3 @@
+# Taskwarrior settings for a ScrutifAI computer. Without this file the first command stops and asks a question.
+data.location=~/.task
+confirmation=off

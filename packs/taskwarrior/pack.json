@@ -1,0 +1,17 @@
+{
+  "id": "taskwarrior",
+  "name": "Taskwarrior",
+  "summary": "A to-do list in the terminal, for an agent to track its own work.",
+  "category": "Business and planning",
+  "version": "2.6.2",
+  "size_mb": 3,
+  "licence": "MIT",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "Taskwarrior", "command": "task", "check": "task --version", "about": "to-do list in the terminal"}
+  ]
+}

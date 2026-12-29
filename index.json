@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "packs": [
+    {
+      "id": "taskwarrior",
+      "name": "Taskwarrior",
+      "summary": "A to-do list in the terminal, for an agent to track its own work.",
+      "category": "Business and planning",
+      "version": "2.6.2",
+      "size_mb": 3,
+      "licence": "MIT",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "Taskwarrior"
+      ],
+      "files": [
+        {
+          "path": "home/.taskrc",
+          "sha256": "6e75ebbee6a4514b2a408587f41880877f21d5b888fe2e0e08b1a98a9b687875",
+          "size": 151
+        },
+        {
+          "path": "install.sh",
+          "sha256": "c461cfbfe29a98663f27b17f7ec924f0ee6830f5bc24ea206e2f8410504b8975",
+          "size": 174
+        },
+        {
+          "path": "pack.json",
+          "sha256": "e66f285c03de89f826118625389f7b58be5bc2fb1350bd0f3b136b5a4485bba3",
+          "size": 489
+        }
+      ]
+    },
+    {
+      "id": "visidata",
+      "name": "VisiData",
+      "summary": "A terminal tool to look through tables and CSV files.",
+      "category": "Maths, statistics and data",
+      "version": "3.0.2",
+      "size_mb": 6,
+      "licence": "GPL-3.0-only",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "VisiData"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "b06afd9a6358fee610642e4c064d766b159310b8c09d47342d08f374f77ab6b2",
+          "size": 409
+        },
+        {
+          "path": "pack.json",
+          "sha256": "4d02cd96c58b9e9d96cc8198c4d1190bd24d2f462242d45a0dfae603efd71399",
+          "size": 501
+        }
+      ]
+    }
+  ],
+  "removed": []
+}
