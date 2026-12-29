@@ -24,8 +24,8 @@
         },
         {
           "path": "install.sh",
-          "sha256": "c461cfbfe29a98663f27b17f7ec924f0ee6830f5bc24ea206e2f8410504b8975",
-          "size": 174
+          "sha256": "6fc7fa6644bd8e6faaeeb7ec67c584718c69068b72899dca5a0a0d860b065e69",
+          "size": 219
         },
         {
           "path": "pack.json",
