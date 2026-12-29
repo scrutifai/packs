@@ -375,7 +375,18 @@ class FilesTest(ListCase):
                 _winapi.CreateJunction(str(target), str(link))
             else:
                 self.skipTest("this PC does not let this user make links")
-        self.addCleanup(lambda: os.path.lexists(link) and (os.rmdir(link) if os.path.isdir(link) else os.unlink(link)))
+        self.addCleanup(self.remove_link, link)
+
+    @staticmethod
+    def remove_link(link: Path) -> None:
+        """Take the link away, never what it points to. A link to a folder is a file to Linux (unlink) and a folder
+        to Windows (rmdir)."""
+        if not os.path.lexists(link):
+            return
+        try:
+            os.unlink(link)
+        except OSError:
+            os.rmdir(link)
 
     def test_a_link_to_a_file_is_refused(self):
         self.pack()
