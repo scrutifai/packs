@@ -1,0 +1,17 @@
+{
+  "id": "hledger",
+  "name": "hledger",
+  "summary": "Keeps the books in a plain text file and prints balance sheets and income statements from it.",
+  "category": "Business and planning",
+  "version": "1.32.3",
+  "size_mb": 50,
+  "licence": "GPL-3.0-or-later",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "hledger", "command": "hledger", "check": "hledger --version", "about": "bookkeeping from a text file"}
+  ]
+}

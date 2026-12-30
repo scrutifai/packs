@@ -1,0 +1,18 @@
+{
+  "id": "tesseract",
+  "name": "Tesseract and OCRmyPDF",
+  "summary": "Reads the text in scanned pages and photos, and makes scanned PDFs searchable.",
+  "category": "Office and documents",
+  "version": "5.5.0",
+  "size_mb": 92,
+  "licence": "Apache-2.0 (Tesseract), MPL-2.0 (OCRmyPDF)",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "Tesseract", "command": "tesseract", "check": "tesseract --version", "about": "reads the text in a picture"},
+    {"name": "OCRmyPDF", "command": "ocrmypdf", "check": "ocrmypdf --version", "about": "adds a text layer to a scanned PDF"}
+  ]
+}

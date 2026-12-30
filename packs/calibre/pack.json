@@ -1,0 +1,18 @@
+{
+  "id": "calibre",
+  "name": "Calibre",
+  "summary": "Makes, converts and organises e-books: EPUB, MOBI, PDF, Word and more.",
+  "category": "Office and documents",
+  "version": "8.5.0",
+  "size_mb": 789,
+  "licence": "GPL-3.0-only",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "Calibre", "command": "calibre", "window": "calibre", "about": "e-book library and editor"},
+    {"name": "ebook-convert", "command": "ebook-convert", "check": "ebook-convert --version", "about": "converts between e-book formats"}
+  ]
+}

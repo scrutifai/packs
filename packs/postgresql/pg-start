@@ -1,0 +1,11 @@
+#!/bin/sh
+# Starts a PostgreSQL server for this computer. The database is in the home folder (or in $PGDATA) and is made at
+# the first start. The server listens on 127.0.0.1 only, so only programs inside this computer reach it, and it
+# asks them for no password.
+data=${PGDATA:-$HOME/pgdata}
+bin=/usr/lib/postgresql/17/bin
+if [ ! -s "$data/PG_VERSION" ]; then
+    "$bin/initdb" -D "$data" -U "$(id -un)" --auth=trust -E UTF8 --locale=C.UTF-8 > /dev/null || exit 1
+fi
+exec "$bin/pg_ctl" -D "$data" -l "$data/server.log" -w \
+    -o "-c listen_addresses=127.0.0.1 -c unix_socket_directories=/tmp" start

@@ -1,0 +1,17 @@
+{
+  "id": "beads",
+  "name": "Beads",
+  "summary": "An issue tracker made for AI agents: they write tasks down, link them and hand them to each other.",
+  "category": "Business and planning",
+  "version": "1.5.0",
+  "size_mb": 160,
+  "licence": "MIT",
+  "source": "github.com/gastownhall/beads (the project's release page)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "Beads", "command": "bd", "check": "bd --version", "about": "issue tracker for agents, kept in the project folder"}
+  ]
+}

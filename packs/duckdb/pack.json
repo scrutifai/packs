@@ -1,0 +1,18 @@
+{
+  "id": "duckdb",
+  "name": "DuckDB",
+  "summary": "Runs SQL straight on CSV, Parquet and JSON files, also very large ones.",
+  "category": "Maths, statistics and data",
+  "version": "2.0.1",
+  "size_mb": 75,
+  "licence": "MIT",
+  "source": "github.com/duckdb/duckdb (the project's release page)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "note": "Extensions that are not built in are downloaded by DuckDB itself at first use, so they need the internet.",
+  "apps": [
+    {"name": "DuckDB", "command": "duckdb", "check": "duckdb --version", "about": "SQL on CSV, Parquet and JSON files"}
+  ]
+}

@@ -2,6 +2,283 @@
   "format": 1,
   "packs": [
     {
+      "id": "beads",
+      "name": "Beads",
+      "summary": "An issue tracker made for AI agents: they write tasks down, link them and hand them to each other.",
+      "category": "Business and planning",
+      "version": "1.5.0",
+      "size_mb": 160,
+      "licence": "MIT",
+      "source": "github.com/gastownhall/beads (the project's release page)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "Beads"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "0a760809fc4c6b775e1f610a95081d75749d9882a779dc8239adfb5dbe7a38c2",
+          "size": 436
+        },
+        {
+          "path": "knowledge/beads.md",
+          "sha256": "7a1825c16e20d9c10305171fd20c345afaf3112e7dde347df743a1fb8d99d19a",
+          "size": 385
+        },
+        {
+          "path": "pack.json",
+          "sha256": "306cdb5bd02753ea23f39c1fc07e0bdbd2b3d1cfa73a78ddfcb55eabf2d50e13",
+          "size": 559
+        }
+      ]
+    },
+    {
+      "id": "calibre",
+      "name": "Calibre",
+      "summary": "Makes, converts and organises e-books: EPUB, MOBI, PDF, Word and more.",
+      "category": "Office and documents",
+      "version": "8.5.0",
+      "size_mb": 789,
+      "licence": "GPL-3.0-only",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "Calibre",
+        "ebook-convert"
+      ],
+      "files": [
+        {
+          "path": "home/.config/calibre/gui.json",
+          "sha256": "f534471665dfc21a1fe62ed41b00da5311b272fbf7ab8d09cc46f168764ba28e",
+          "size": 40
+        },
+        {
+          "path": "install.sh",
+          "sha256": "07a4bc1164eef24db438bb1ab4326bbe758d1311b513821c46039a8550703ef4",
+          "size": 167
+        },
+        {
+          "path": "knowledge/calibre.md",
+          "sha256": "6c30a7771afde7ab4ba9a9ffb6db629481e473f26f9ad54916b73c354786c31e",
+          "size": 316
+        },
+        {
+          "path": "pack.json",
+          "sha256": "16a2cfedf87f14b19296a13ad3da127b4c3e1a0cb265e8703d4246200544ab74",
+          "size": 627
+        }
+      ]
+    },
+    {
+      "id": "drawio",
+      "name": "draw.io",
+      "summary": "Draws flowcharts, system diagrams and organisation charts, and exports them as pictures or PDF.",
+      "category": "Office and documents",
+      "version": "33.0.9",
+      "size_mb": 355,
+      "licence": "GPL-3.0",
+      "source": "github.com/jgraph/drawio-desktop (the project's release page)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "draw.io"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "c432c082e7752583428dff5a6f896e61b0cb43170d5d6de37122916fbd5bf691",
+          "size": 763
+        },
+        {
+          "path": "knowledge/drawio.md",
+          "sha256": "a08a83b3afd6285c57ffcd73dbe7fdef5541ed8b98f11fba5b646023bbb76a69",
+          "size": 327
+        },
+        {
+          "path": "pack.json",
+          "sha256": "6f07d19ae5c6e1c479c51ac9fb02c283ae3edd10b66401c269909392fba139c5",
+          "size": 531
+        }
+      ]
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "summary": "Runs SQL straight on CSV, Parquet and JSON files, also very large ones.",
+      "category": "Maths, statistics and data",
+      "version": "2.0.1",
+      "size_mb": 75,
+      "licence": "MIT",
+      "source": "github.com/duckdb/duckdb (the project's release page)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "DuckDB"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "dfa3fa66c0998ce2f752c948ad7ce897772e557564f41ae15271394973767408",
+          "size": 415
+        },
+        {
+          "path": "knowledge/duckdb.md",
+          "sha256": "2e79b03d362a7abe38934e2fa199c7dc0e4744a033e9a2d17458bd15a478febf",
+          "size": 386
+        },
+        {
+          "path": "pack.json",
+          "sha256": "1a170be654c60e6c7ec4240ddab4c0cd97d8867d126876efe2c64a230e6fc301",
+          "size": 644
+        }
+      ]
+    },
+    {
+      "id": "hledger",
+      "name": "hledger",
+      "summary": "Keeps the books in a plain text file and prints balance sheets and income statements from it.",
+      "category": "Business and planning",
+      "version": "1.32.3",
+      "size_mb": 50,
+      "licence": "GPL-3.0-or-later",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "hledger"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "8bbac3ab809bd7c6c97766226dbdb968e4d31d704e7b67dc8346b03a4780b71f",
+          "size": 190
+        },
+        {
+          "path": "knowledge/hledger.md",
+          "sha256": "ab807c0738ecd50d9059d0e0dba84190620bd37da755d9af4e608c5b974636cf",
+          "size": 496
+        },
+        {
+          "path": "pack.json",
+          "sha256": "a3c9d9302c70db17fba61aeb3001144366356b1bfc01ad2bc128b206db392533",
+          "size": 528
+        }
+      ]
+    },
+    {
+      "id": "iverilog",
+      "name": "Icarus Verilog",
+      "summary": "Simulates chip designs written in Verilog. Its wave files open in GTKWave.",
+      "category": "Electronics",
+      "version": "12.0",
+      "size_mb": 7,
+      "licence": "GPL-2.0-or-later",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "Icarus Verilog",
+        "vvp"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "51904185326cebfc70e0bec5fc448b9b78c4cbf2d353a89ff05a7ce9bbbf0b51",
+          "size": 180
+        },
+        {
+          "path": "knowledge/iverilog.md",
+          "sha256": "75a9bba1f4f993decbb63cce9a1cc12f9779983540be43b461bf6380c6d8740b",
+          "size": 264
+        },
+        {
+          "path": "pack.json",
+          "sha256": "537bbd165dcc9709a6bcf1fa8795ebeef9eb4db5ebedeecd360f9c7c6a02a6dc",
+          "size": 602
+        }
+      ]
+    },
+    {
+      "id": "lilypond",
+      "name": "LilyPond",
+      "summary": "Writes sheet music from a text file and gives a printable PDF and a MIDI file.",
+      "category": "Video, audio and animation",
+      "version": "2.24.4",
+      "size_mb": 69,
+      "licence": "GPL-3.0-or-later",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "LilyPond"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "8fb398cb492bf987f470d37d431a7703733e0498df2ec28478d109894ef644a8",
+          "size": 178
+        },
+        {
+          "path": "knowledge/lilypond.md",
+          "sha256": "e424d6c0fa1a1689936bed1ab2a0911446231032b6ac5e2b8aa961ec33b87e50",
+          "size": 297
+        },
+        {
+          "path": "pack.json",
+          "sha256": "90dc2a10f865ebfe515f09c236807d18b6a6a3011a662e4ce6f4d688e1e910a9",
+          "size": 536
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "summary": "A full SQL database server for building and testing software.",
+      "category": "Web and code",
+      "version": "17.12",
+      "size_mb": 69,
+      "licence": "PostgreSQL",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "PostgreSQL server",
+        "psql"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "859d99bd58685512a1a7ad9472ca172a5e216ff5f466dbc601651a37b0bed706",
+          "size": 987
+        },
+        {
+          "path": "knowledge/postgresql.md",
+          "sha256": "edd01a41c85e66dcbaab32f830667f3b3a28dbab2a668cf3d5c14b2fe961324c",
+          "size": 380
+        },
+        {
+          "path": "pack.json",
+          "sha256": "83a66958c6e34ea7585524fa173eb53b64bca3cd5488c558362570cd6d353d1d",
+          "size": 814
+        },
+        {
+          "path": "pg-start",
+          "sha256": "34722eb6e3af99f636546f97ded0bf4343565b4ba4c598553fd25dda9e9aec7e",
+          "size": 603
+        }
+      ]
+    },
+    {
       "id": "taskwarrior",
       "name": "Taskwarrior",
       "summary": "A to-do list in the terminal, for an agent to track its own work.",
@@ -31,6 +308,40 @@
           "path": "pack.json",
           "sha256": "e66f285c03de89f826118625389f7b58be5bc2fb1350bd0f3b136b5a4485bba3",
           "size": 489
+        }
+      ]
+    },
+    {
+      "id": "tesseract",
+      "name": "Tesseract and OCRmyPDF",
+      "summary": "Reads the text in scanned pages and photos, and makes scanned PDFs searchable.",
+      "category": "Office and documents",
+      "version": "5.5.0",
+      "size_mb": 92,
+      "licence": "Apache-2.0 (Tesseract), MPL-2.0 (OCRmyPDF)",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "Tesseract",
+        "OCRmyPDF"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "d56b3e7731e8b7381ff12a528577720149cd412633c345f86f367f92c6e1eba6",
+          "size": 408
+        },
+        {
+          "path": "knowledge/tesseract.md",
+          "sha256": "e305a7a44b644a387bd152a587d0a32e644044434af8e6512d1b5fd26bb4d52f",
+          "size": 376
+        },
+        {
+          "path": "pack.json",
+          "sha256": "65a0e7b6879dab99571b4053d44821e86e5500df8d0cf5b508d16fd1824bf84b",
+          "size": 686
         }
       ]
     },

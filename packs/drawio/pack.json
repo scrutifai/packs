@@ -1,0 +1,17 @@
+{
+  "id": "drawio",
+  "name": "draw.io",
+  "summary": "Draws flowcharts, system diagrams and organisation charts, and exports them as pictures or PDF.",
+  "category": "Office and documents",
+  "version": "33.0.9",
+  "size_mb": 355,
+  "licence": "GPL-3.0",
+  "source": "github.com/jgraph/drawio-desktop (the project's release page)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "draw.io", "command": "drawio", "window": "draw.io", "about": "diagram editor"}
+  ]
+}

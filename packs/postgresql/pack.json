@@ -1,0 +1,19 @@
+{
+  "id": "postgresql",
+  "name": "PostgreSQL",
+  "summary": "A full SQL database server for building and testing software.",
+  "category": "Web and code",
+  "version": "17.12",
+  "size_mb": 69,
+  "licence": "PostgreSQL",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "note": "Postgres, PostgreSQL and the Slonik Logo are trademarks or registered trademarks of the PostgreSQL Community Association of Canada, and used with their permission.",
+  "apps": [
+    {"name": "PostgreSQL server", "command": "pg-start", "check": "postgres --version", "about": "starts a database server kept in the home folder"},
+    {"name": "psql", "command": "psql", "check": "psql --version", "about": "SQL prompt: psql -h 127.0.0.1 postgres"}
+  ]
+}

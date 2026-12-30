@@ -1,0 +1,17 @@
+{
+  "id": "lilypond",
+  "name": "LilyPond",
+  "summary": "Writes sheet music from a text file and gives a printable PDF and a MIDI file.",
+  "category": "Video, audio and animation",
+  "version": "2.24.4",
+  "size_mb": 69,
+  "licence": "GPL-3.0-or-later",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "LilyPond", "command": "lilypond", "check": "lilypond --version", "about": "text file to sheet music (PDF, PNG, MIDI)"}
+  ]
+}

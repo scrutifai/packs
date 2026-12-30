@@ -1,0 +1,18 @@
+{
+  "id": "iverilog",
+  "name": "Icarus Verilog",
+  "summary": "Simulates chip designs written in Verilog. Its wave files open in GTKWave.",
+  "category": "Electronics",
+  "version": "12.0",
+  "size_mb": 7,
+  "licence": "GPL-2.0-or-later",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "Icarus Verilog", "command": "iverilog", "check": "iverilog -V", "about": "compiles a Verilog design"},
+    {"name": "vvp", "command": "vvp", "check": "vvp -V", "about": "runs the compiled simulation"}
+  ]
+}
