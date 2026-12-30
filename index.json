@@ -140,6 +140,44 @@
       ]
     },
     {
+      "id": "gantt",
+      "name": "Gantt board",
+      "summary": "A project board with a Gantt chart for a job that is split into tasks, kept by simple commands.",
+      "category": "Business and planning",
+      "version": "1.0.0",
+      "size_mb": 1,
+      "licence": "MIT",
+      "source": "In this pack: gantt.py, one Python file from ScrutifAI. Nothing is downloaded.",
+      "author": "scrutifai",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "Gantt board"
+      ],
+      "files": [
+        {
+          "path": "gantt.py",
+          "sha256": "9c809107eb88907b2f75a0f8f1a655563b4e1fe93224e663d8a313822086bf91",
+          "size": 91573
+        },
+        {
+          "path": "install.sh",
+          "sha256": "fbf23defa499ed0db953f0d09a5f4b7f911f6bcc0f802111e66fa7420d8cfbdc",
+          "size": 1190
+        },
+        {
+          "path": "notes/project-board.md",
+          "sha256": "1b07b7e442b4ecba379e23dd614860e8fe44a92c68e0be7e9e16527c85534760",
+          "size": 5113
+        },
+        {
+          "path": "pack.json",
+          "sha256": "1396c415b7890c2c5cf0b00584ee1df26123b5524d915d9de5ba0c87ed1c1962",
+          "size": 631
+        }
+      ]
+    },
+    {
       "id": "hledger",
       "name": "hledger",
       "summary": "Keeps the books in a plain text file and prints balance sheets and income statements from it.",

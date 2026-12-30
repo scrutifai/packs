@@ -1,0 +1,17 @@
+{
+  "id": "gantt",
+  "name": "Gantt board",
+  "summary": "A project board with a Gantt chart for a job that is split into tasks, kept by simple commands.",
+  "category": "Business and planning",
+  "version": "1.0.0",
+  "size_mb": 1,
+  "licence": "MIT",
+  "source": "In this pack: gantt.py, one Python file from ScrutifAI. Nothing is downloaded.",
+  "author": "scrutifai",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "apps": [
+    {"name": "Gantt board", "command": "gantt open", "window": "BOARD\\.ods", "check": "gantt --version", "about": "project board with a Gantt chart, kept by commands (gantt --help)"}
+  ]
+}
