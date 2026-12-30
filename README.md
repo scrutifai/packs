@@ -67,3 +67,6 @@ The tools of this list (the files in `tools/` and `.github/`) are under the MIT 
 The files of a pack (`pack.json`, `install.sh` and anything else in its folder) are under the MIT licence too.
 
 The program a pack installs has its own licence. The pack names it in its `pack.json`.
+
+The names of the programs belong to their makers. A pack is not made, checked or endorsed by the maker of the
+program it installs. It only tells your PC where to download that program from.
