@@ -52,9 +52,9 @@
       ],
       "files": [
         {
-          "path": "home/.config/calibre/gui.json",
-          "sha256": "f534471665dfc21a1fe62ed41b00da5311b272fbf7ab8d09cc46f168764ba28e",
-          "size": 40
+          "path": "home/.config/calibre/gui.py",
+          "sha256": "5fb7e8de67d3ca1de01d40fe994e31a8b7e90bd4fecbc3b12aab3a1f4d1e22e2",
+          "size": 258
         },
         {
           "path": "install.sh",
