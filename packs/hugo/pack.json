@@ -1,0 +1,18 @@
+{
+  "id": "hugo",
+  "name": "Hugo",
+  "summary": "Builds a whole website from plain text files: pages, blog posts and menus become ready HTML.",
+  "category": "Web and code",
+  "version": "0.131.0",
+  "size_mb": 82,
+  "licence": "Apache-2.0",
+  "source": "Debian 13 (deb.debian.org)",
+  "author": "Nusret-Ali-Kok",
+  "recommended": false,
+  "needs": [],
+  "tested": true,
+  "note": "A theme from the internet has to be downloaded into the site's themes folder first. A site with its own layouts needs none.",
+  "apps": [
+    {"name": "Hugo", "command": "hugo", "check": "hugo version", "about": "builds a website from text files"}
+  ]
+}

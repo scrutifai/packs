@@ -173,6 +173,39 @@
       ]
     },
     {
+      "id": "hugo",
+      "name": "Hugo",
+      "summary": "Builds a whole website from plain text files: pages, blog posts and menus become ready HTML.",
+      "category": "Web and code",
+      "version": "0.131.0",
+      "size_mb": 82,
+      "licence": "Apache-2.0",
+      "source": "Debian 13 (deb.debian.org)",
+      "author": "Nusret-Ali-Kok",
+      "tested": true,
+      "needs": [],
+      "apps": [
+        "Hugo"
+      ],
+      "files": [
+        {
+          "path": "install.sh",
+          "sha256": "f025a50fd4b039d5b65a619745c872a227c772256a6af6e7c9ac6aa11c570dd8",
+          "size": 180
+        },
+        {
+          "path": "knowledge/hugo.md",
+          "sha256": "893f5f4dcdad58b8daa32c015957f58db12cbbc7d2e8213e6a305ab397ec56cc",
+          "size": 501
+        },
+        {
+          "path": "pack.json",
+          "sha256": "1b2925ad3ff5246287821e12504e721c349cc1aedd9eeb93b9013e061c2931c1",
+          "size": 637
+        }
+      ]
+    },
+    {
       "id": "iverilog",
       "name": "Icarus Verilog",
       "summary": "Simulates chip designs written in Verilog. Its wave files open in GTKWave.",
