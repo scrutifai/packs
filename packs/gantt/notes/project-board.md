@@ -48,7 +48,7 @@ Options, before or after the command:
 - `goal`, `requirements` and `tasks` are needed. The other lists can be left out.
 - `needs`: the tasks whose checked output this task uses. A task starts only when all of them are checked.
 - `serves`: the requirements the task is for.
-- `est_min`: your estimate in minutes. A task is shown as late when it is past its estimate by half.
+- `est_min`: your estimate in minutes, for agents and not for people: a simple file takes a few minutes. A task is shown as late when it is past its estimate by half.
 - `loop`: for a task that will likely need more than one try. It names who reviews, what a good result looks like
   and the most rounds you plan (2 to 9, 3 when left out).
 
@@ -57,7 +57,8 @@ Options, before or after the command:
 - When the goal or the split of the work changes, change the plan file and run `gantt plan` again. A task you take
   out is shown as dropped, with its history. A task you add is new. A changed requirement loses its result.
 - `reported` is the worker's word. `checked` is yours, after you opened the output. Write what you saw.
-- `back` opens the next round of a task. The board shows the round number in the Tasks sheet and in the bar of the
+- `back` opens the next round of a task, from "in work" too when you looked at a version before it was reported. The
+  board shows the round number in the Tasks sheet and in the bar of the
   Gantt chart. Past the planned rounds, `gantt` tells you to change something.
 - A task whose inputs are not checked does not start. Check them first, or take them out of its `needs` in the plan.
 - `gantt status` is the fast way to see what is in work, what is ready, what is late and the longest chain of

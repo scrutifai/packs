@@ -59,7 +59,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 STATE_NAME = "BOARD.json"
 BOOK_NAME = "BOARD.ods"
@@ -698,9 +698,10 @@ def act(state: dict, kind: str, tid: str, text: str, now: datetime, at: str | No
         if now_ready:
             said.append(f"Ready to start now: {', '.join(now_ready)}.")
     elif kind == "back":
-        if run.state not in ("reported", "checked"):
-            hint = f"It is in work (round {run.round})" if run.state == "working" else f"It is {run.state}"
-            raise Fail(f"{tid} cannot be sent back: {hint}. gantt back is for a task that is reported or checked")
+        # From "in work" too, like `checked`: a worker sent a version and the Lead sends it back without `reported` first.
+        if run.state not in ("working", "reported", "checked"):
+            hint = f"It is {run.state}"
+            raise Fail(f"{tid} cannot be sent back: {hint}. gantt back is for a task that is in work, reported or checked")
         if not text:
             raise Fail(f"say what failed, so the worker can correct it: gantt back {tid} \"the totals in column D are wrong\"")
         moved = bool(owner) and owner != run.owner
