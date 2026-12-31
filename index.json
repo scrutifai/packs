@@ -144,7 +144,7 @@
       "name": "Gantt board",
       "summary": "A project board with a Gantt chart for a job that is split into tasks, kept by simple commands.",
       "category": "Business and planning",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "size_mb": 1,
       "licence": "MIT",
       "source": "In this pack: gantt.py, one Python file from ScrutifAI. Nothing is downloaded.",
@@ -157,8 +157,8 @@
       "files": [
         {
           "path": "gantt.py",
-          "sha256": "c8fc34934d7aba1d57d222829cab0d901ff2f36ded92a9c9bedb0adddc3eb985",
-          "size": 91648
+          "sha256": "43fbb6ba1799e625ff2c6be2379458a0010c2b8a236e8cc65dde0587f6b3d629",
+          "size": 93699
         },
         {
           "path": "install.sh",
@@ -172,7 +172,7 @@
         },
         {
           "path": "pack.json",
-          "sha256": "54dda23368cf0421c07a7bff43f374b0ab1bfed12ec82f4f06320b8ff1bc8afd",
+          "sha256": "f6568f963cb4342dd5208f844341007d0444aee641372d72b1281a6874bef10d",
           "size": 631
         }
       ]
