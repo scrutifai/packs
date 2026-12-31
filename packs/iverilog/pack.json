@@ -8,6 +8,7 @@
   "licence": "GPL-2.0-or-later",
   "source": "Debian 13 (deb.debian.org)",
   "author": "Nusret-Ali-Kok",
+  "github": "steveicarus/iverilog",
   "recommended": false,
   "needs": [],
   "tested": true,

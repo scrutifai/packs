@@ -63,6 +63,7 @@ You need Git, Python 3.11 or later, and a GitHub account. To test the pack on yo
 | `licence` | The program's licence, for example `MIT` or `GPL-3.0-or-later`. At most 80 characters. |
 | `source` | Where the install downloads the program from. At most 120 characters. |
 | `author` | Your GitHub login. |
+| `github` | Optional. The program's own project on GitHub, written as `owner/name`, for example `duckdb/duckdb`. The app shows how many stars that project has. Leave it out when the program has no project on GitHub. |
 | `recommended` | Always `false`. You can leave it out. |
 | `needs` | Ids of packs that must be installed first. Usually `[]`. Each id is a pack of this list or one of ScrutifAI's own packs. |
 | `tested` | `true` once the pack was built on the base image and its programs started. Otherwise `false`. |

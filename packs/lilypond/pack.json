@@ -8,6 +8,7 @@
   "licence": "GPL-3.0-or-later",
   "source": "Debian 13 (deb.debian.org)",
   "author": "Nusret-Ali-Kok",
+  "github": "lilypond/lilypond",
   "recommended": false,
   "needs": [],
   "tested": true,

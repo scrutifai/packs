@@ -8,6 +8,7 @@
   "licence": "MIT",
   "source": "github.com/duckdb/duckdb (the project's release page)",
   "author": "Nusret-Ali-Kok",
+  "github": "duckdb/duckdb",
   "recommended": false,
   "needs": [],
   "tested": true,

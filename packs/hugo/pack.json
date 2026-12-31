@@ -8,6 +8,7 @@
   "licence": "Apache-2.0",
   "source": "Debian 13 (deb.debian.org)",
   "author": "Nusret-Ali-Kok",
+  "github": "gohugoio/hugo",
   "recommended": false,
   "needs": [],
   "tested": true,

@@ -27,6 +27,9 @@ FORMAT = 1
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
 VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+~:-]{0,39}")
 AUTHOR = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}")
+# A project on GitHub as owner/name. The app shows how many stars it has (api/community_packs.py in the ScrutifAI
+# repository has the same rule).
+GITHUB = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}")
 SEGMENT = re.compile(r"[A-Za-z0-9._-]{1,80}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 # The app reads these two words as choices ("recommended" set, "basic" computer), so no pack may have them as its id.
@@ -220,6 +223,11 @@ def check_pack_json(pack_id: str, data: bytes) -> tuple[dict | None, list[str]]:
     if not isinstance(author, str) or not AUTHOR.fullmatch(author):
         problems.append('pack.json: "author" must be the GitHub login of the person who added the pack: letters, '
                         "digits and -, at most 39 characters.")
+    if "github" in pack:
+        github = pack["github"]
+        if not isinstance(github, str) or not GITHUB.fullmatch(github) or github.split("/", 1)[1] in (".", ".."):
+            problems.append('pack.json: "github" must be the program\'s own project on GitHub, written as '
+                            'owner/name, for example "duckdb/duckdb". Leave it out when the program has none.')
     if pack.get("recommended", False) is not False:
         problems.append('pack.json: "recommended" must be false or left out. Only ScrutifAI\'s own packs can be '
                         "recommended.")
@@ -433,7 +441,8 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
             entries[name] = {
                 "id": name, "name": p["name"], "summary": p["summary"], "category": p["category"],
                 "version": p["version"], "size_mb": p["size_mb"], "licence": p["licence"], "source": p["source"],
-                "author": p["author"], "tested": p.get("tested", False), "needs": list(p.get("needs", [])),
+                "author": p["author"], **({"github": p["github"]} if "github" in p else {}),
+                "tested": p.get("tested", False), "needs": list(p.get("needs", [])),
                 "apps": [app["name"] for app in p["apps"]], "files": listed,
             }
 

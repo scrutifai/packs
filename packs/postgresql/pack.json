@@ -8,6 +8,7 @@
   "licence": "PostgreSQL",
   "source": "Debian 13 (deb.debian.org)",
   "author": "Nusret-Ali-Kok",
+  "github": "postgres/postgres",
   "recommended": false,
   "needs": [],
   "tested": true,

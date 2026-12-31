@@ -8,6 +8,7 @@
   "licence": "MIT",
   "source": "Debian 13 (deb.debian.org)",
   "author": "Nusret-Ali-Kok",
+  "github": "GothenburgBitFactory/taskwarrior",
   "recommended": false,
   "needs": [],
   "tested": true,

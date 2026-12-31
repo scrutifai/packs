@@ -213,6 +213,19 @@ class PackJsonTest(ListCase):
         self.pack("demo", good_pack(author="a" * 39))
         self.assertGood()
 
+    def test_github_is_a_project_written_as_owner_and_name(self):
+        for github in ("", "duckdb", "duckdb/duckdb/extra", "https://github.com/duckdb/duckdb", "duck db/duckdb",
+                       "-duck/duckdb", "duckdb/..", "duckdb/.", "a" * 40 + "/x", "duckdb/duck?x=1", 7, None, ["a/b"]):
+            with self.subTest(github=github):
+                self.bad_field('"github" must be the program\'s own project on GitHub', github=github)
+        for github in ("duckdb/duckdb", "GothenburgBitFactory/taskwarrior", "jgraph/drawio-desktop", "a/b.c_d"):
+            with self.subTest(github=github):
+                self.pack("demo", good_pack(github=github))
+                self.assertGood()
+        # it can be left out, and then the list has no such field for the pack
+        self.pack("demo", good_pack())
+        self.assertNotIn("github", make_index.build(self.root)[0]["packs"][0])
+
     def test_recommended_must_be_false_or_absent(self):
         self.bad_field('"recommended" must be false', recommended=True)
         self.bad_field('"recommended" must be false', recommended="no")
@@ -602,6 +615,11 @@ class IndexTest(ListCase):
                                        "source", "author", "tested", "needs", "apps", "files"])
         self.assertEqual([f["path"] for f in alpha["files"]],
                          ["Notes.md", "home/.config/alpha/alpha.conf", "install.sh", "pack.json"])
+        # a pack that names its project on GitHub has it in the list, after its author
+        self.pack("zeta", good_pack("zeta", name="Zeta", github="octo-cat/zeta"))
+        starred = make_index.build(self.root)[0]["packs"][1]
+        self.assertEqual(starred["github"], "octo-cat/zeta")
+        self.assertEqual(list(starred)[8:10], ["author", "github"])
         for entry in alpha["files"]:
             data = (self.root / "packs/alpha" / entry["path"]).read_bytes()
             self.assertEqual(list(entry), ["path", "sha256", "size"])

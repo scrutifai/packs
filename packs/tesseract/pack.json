@@ -8,6 +8,7 @@
   "licence": "Apache-2.0 (Tesseract), MPL-2.0 (OCRmyPDF)",
   "source": "Debian 13 (deb.debian.org)",
   "author": "Nusret-Ali-Kok",
+  "github": "tesseract-ocr/tesseract",
   "recommended": false,
   "needs": [],
   "tested": true,

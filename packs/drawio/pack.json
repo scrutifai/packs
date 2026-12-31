@@ -8,6 +8,7 @@
   "licence": "GPL-3.0",
   "source": "github.com/jgraph/drawio-desktop (the project's release page)",
   "author": "Nusret-Ali-Kok",
+  "github": "jgraph/drawio-desktop",
   "recommended": false,
   "needs": [],
   "tested": true,

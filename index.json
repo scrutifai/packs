@@ -11,6 +11,7 @@
       "licence": "MIT",
       "source": "github.com/gastownhall/beads (the project's release page)",
       "author": "Nusret-Ali-Kok",
+      "github": "gastownhall/beads",
       "tested": true,
       "needs": [],
       "apps": [
@@ -29,8 +30,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "306cdb5bd02753ea23f39c1fc07e0bdbd2b3d1cfa73a78ddfcb55eabf2d50e13",
-          "size": 559
+          "sha256": "33aedd66c6bdac341ac429b5ce4d69680c8b29f7c6951fa5702b2d6d23913f19",
+          "size": 592
         }
       ]
     },
@@ -44,6 +45,7 @@
       "licence": "GPL-3.0-only",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "kovidgoyal/calibre",
       "tested": true,
       "needs": [],
       "apps": [
@@ -68,8 +70,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "16a2cfedf87f14b19296a13ad3da127b4c3e1a0cb265e8703d4246200544ab74",
-          "size": 627
+          "sha256": "8c495e98e8931fc4811cae9b2e1cbf659e8fec94e4a7e993b77e7bf8a4b8b2b2",
+          "size": 661
         }
       ]
     },
@@ -83,6 +85,7 @@
       "licence": "GPL-3.0",
       "source": "github.com/jgraph/drawio-desktop (the project's release page)",
       "author": "Nusret-Ali-Kok",
+      "github": "jgraph/drawio-desktop",
       "tested": true,
       "needs": [],
       "apps": [
@@ -101,8 +104,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "6f07d19ae5c6e1c479c51ac9fb02c283ae3edd10b66401c269909392fba139c5",
-          "size": 531
+          "sha256": "0d2b9c27b92ce20e5b760b7f7a0f35786d63f7c8101fac954c8ae1be1f10214f",
+          "size": 568
         }
       ]
     },
@@ -116,6 +119,7 @@
       "licence": "MIT",
       "source": "github.com/duckdb/duckdb (the project's release page)",
       "author": "Nusret-Ali-Kok",
+      "github": "duckdb/duckdb",
       "tested": true,
       "needs": [],
       "apps": [
@@ -134,8 +138,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "1a170be654c60e6c7ec4240ddab4c0cd97d8867d126876efe2c64a230e6fc301",
-          "size": 644
+          "sha256": "ecb81aa61df0b1c64989c8326ee0e5f7336325cd0d44eca72c73a307f97e597f",
+          "size": 673
         }
       ]
     },
@@ -187,6 +191,7 @@
       "licence": "GPL-3.0-or-later",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "hledgerorg/hledger",
       "tested": true,
       "needs": [],
       "apps": [
@@ -205,8 +210,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "a3c9d9302c70db17fba61aeb3001144366356b1bfc01ad2bc128b206db392533",
-          "size": 528
+          "sha256": "28519d4cd0e32eed846e55cef8c60242cabde258ee0e7e227f4312d11b10f81b",
+          "size": 562
         }
       ]
     },
@@ -220,6 +225,7 @@
       "licence": "Apache-2.0",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "gohugoio/hugo",
       "tested": true,
       "needs": [],
       "apps": [
@@ -238,8 +244,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "1b2925ad3ff5246287821e12504e721c349cc1aedd9eeb93b9013e061c2931c1",
-          "size": 637
+          "sha256": "7d693d049c67bb34cd8d29b201dcf4feabc2bfafffd83d4d8f3e937c548ff462",
+          "size": 666
         }
       ]
     },
@@ -253,6 +259,7 @@
       "licence": "GPL-2.0-or-later",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "steveicarus/iverilog",
       "tested": true,
       "needs": [],
       "apps": [
@@ -272,8 +279,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "537bbd165dcc9709a6bcf1fa8795ebeef9eb4db5ebedeecd360f9c7c6a02a6dc",
-          "size": 602
+          "sha256": "871132e6da60957be3ac6887b4dc0140b2eb197cb0cb0fcc8b2c60f1054140b7",
+          "size": 638
         }
       ]
     },
@@ -287,6 +294,7 @@
       "licence": "GPL-3.0-or-later",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "lilypond/lilypond",
       "tested": true,
       "needs": [],
       "apps": [
@@ -305,8 +313,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "90dc2a10f865ebfe515f09c236807d18b6a6a3011a662e4ce6f4d688e1e910a9",
-          "size": 536
+          "sha256": "998b56e8c3c336daf0d24bb4404295b4ba0d12dfaf8d0a32649d0d82522828a2",
+          "size": 569
         }
       ]
     },
@@ -320,6 +328,7 @@
       "licence": "PostgreSQL",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "postgres/postgres",
       "tested": true,
       "needs": [],
       "apps": [
@@ -339,8 +348,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "83a66958c6e34ea7585524fa173eb53b64bca3cd5488c558362570cd6d353d1d",
-          "size": 814
+          "sha256": "51adebb3e9b67ac8aa474de70704f42e92b564bfac2b335b3caa7dd07309f4f5",
+          "size": 847
         },
         {
           "path": "pg-start",
@@ -359,6 +368,7 @@
       "licence": "MIT",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "GothenburgBitFactory/taskwarrior",
       "tested": true,
       "needs": [],
       "apps": [
@@ -377,8 +387,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "e66f285c03de89f826118625389f7b58be5bc2fb1350bd0f3b136b5a4485bba3",
-          "size": 489
+          "sha256": "a29b24f45d8fb5d6162a4ce41e0c9f9cab73414efa978e545a62f44f7ee8879f",
+          "size": 537
         }
       ]
     },
@@ -392,6 +402,7 @@
       "licence": "Apache-2.0 (Tesseract), MPL-2.0 (OCRmyPDF)",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "tesseract-ocr/tesseract",
       "tested": true,
       "needs": [],
       "apps": [
@@ -411,8 +422,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "65a0e7b6879dab99571b4053d44821e86e5500df8d0cf5b508d16fd1824bf84b",
-          "size": 686
+          "sha256": "006c8feb078b97db6e4142004fb30a80145cab890f0009a06b78cbe0767ba1e3",
+          "size": 725
         }
       ]
     },
@@ -426,6 +437,7 @@
       "licence": "GPL-3.0-only",
       "source": "Debian 13 (deb.debian.org)",
       "author": "Nusret-Ali-Kok",
+      "github": "saulpw/visidata",
       "tested": true,
       "needs": [],
       "apps": [
@@ -439,8 +451,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "4d02cd96c58b9e9d96cc8198c4d1190bd24d2f462242d45a0dfae603efd71399",
-          "size": 501
+          "sha256": "1ffd705e760e853444a52a60094445b3f993409a2dc024c26a7451d2a6768b9a",
+          "size": 532
         }
       ]
     }
