@@ -52,6 +52,7 @@ import os
 import re
 import secrets
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -70,6 +71,7 @@ UNO_URL = "uno:socket,host=127.0.0.1,port=2002;urp;StarOffice.ComponentContext"
 ACCEPT = "--accept=socket,host=127.0.0.1,port=2002;urp;StarOffice.ComponentContext"
 DRAW_SECONDS = 38  # the drawing may take this long; an agent's command has about 50 s
 DRAW_LOCK = ".BOARD.draw.lock"
+DRAW_TURN_SECONDS = 120  # a drawing may wait this long for its turn, after the command that asked for it has ended
 
 
 class Fail(Exception):
@@ -1251,7 +1253,7 @@ def sheet_summary(state: dict, runs: dict[str, Run], now: datetime) -> Sheet:
     sh.put(r, 0, "Was it met", "label")
     sh.wide(r, ", ".join(parts) + ".", "wrap", first=1)
     r += 1
-    back = sum(1 for x in runs.values() if x.round > 1)
+    back = sum(1 for x in runs.values() if any(rd["result"] == "sent back" for rd in x.rounds))
     moved = sum(1 for x in runs.values() if len(x.owners) > 1)
     blocked = sum(1 for x in runs.values() if any(s["kind"] == "blocked" for s in x.segs))
     extra = [f"{k} {w}" for k, w in ((back, "sent back at least once"), (moved, "moved to another worker"), (blocked, "blocked for a time")) if k]
@@ -1598,10 +1600,23 @@ def _window_file(folder: str) -> str:
     raise Fail("no folder on this computer can be written to for the board's window. The record is saved")
 
 
+class DrawLimit:
+    """The time one drawing may take, counted from the moment it has its turn. After it, the alarm ends this process,
+    also while it waits for a LibreOffice that does not answer, and the next drawing gets its turn."""
+
+    def __enter__(self):
+        if hasattr(signal, "alarm"):
+            signal.alarm(DRAW_SECONDS)
+
+    def __exit__(self, *exc):
+        if hasattr(signal, "alarm"):
+            signal.alarm(0)
+
+
 def draw_live(folder: str, show: bool, wait: float = 30.0) -> str:
     """Draw the board in LibreOffice and write BOARD.ods. In place when its window is open, so nothing is opened again
     and the front window stays in front. With show, its window is opened when it is closed. Returns a line to say."""
-    with Lock(folder, DRAW_LOCK, DRAW_SECONDS):
+    with Lock(folder, DRAW_LOCK, DRAW_TURN_SECONDS), DrawLimit():
         return _draw_live(folder, show, wait)
 
 
@@ -1649,8 +1664,10 @@ def _draw_live(folder: str, show: bool, wait: float) -> str:
 
 
 def redraw(folder: str, show: bool) -> str:
-    """Draw the live board in a child process with a time limit, so that a LibreOffice that does not answer (a dialog
-    is open, it is still starting) cannot hold the command. The record is already saved when this runs."""
+    """Draw the live board in a child process and wait for it, but not longer than DRAW_SECONDS, so that a LibreOffice
+    that does not answer (a dialog is open, it is still starting) or another drawing cannot hold the command. The child
+    is not killed then: it may be waiting for its turn, and it has its own limits (Lock, DrawLimit). The record is
+    already saved when this runs."""
     if os.environ.get("GANTT_NO_DRAW"):
         return ""
     try:
@@ -1658,15 +1675,17 @@ def redraw(folder: str, show: bool) -> str:
     except ImportError:
         return "No live board here (LibreOffice's Python bridge is missing). The record is saved; gantt export still works."
     cmd = [sys.executable, os.path.abspath(__file__), "--dir", folder, "_draw"] + (["--show"] if show else [])
+    child = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                             start_new_session=True)
     try:
-        done = subprocess.run(cmd, capture_output=True, text=True, timeout=DRAW_SECONDS)
+        out, err = child.communicate(timeout=DRAW_SECONDS)
     except subprocess.TimeoutExpired:
-        return ("Recorded. The board on screen was not drawn again: LibreOffice did not answer (is a dialog open in "
-                "it?). The next gantt command draws it, or run: gantt open")
-    if done.returncode != 0:
-        why = (done.stderr.strip().splitlines() or ["no reason given"])[-1]
+        return ("Recorded. The board on screen is not drawn yet: another drawing is still running, or LibreOffice does "
+                "not answer (is a dialog open in it?). Look again in a minute. If it is still old: gantt open")
+    if child.returncode != 0:
+        why = (err.strip().splitlines() or ["LibreOffice did not answer in time"])[-1]
         return f"Recorded. The board on screen was not drawn again ({why[:160]}). To try again: gantt open"
-    return done.stdout.strip()
+    return out.strip()
 
 
 # -- a sample, for a person who opens the program with no board ------------------------------------------------------

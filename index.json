@@ -157,8 +157,8 @@
       "files": [
         {
           "path": "gantt.py",
-          "sha256": "43fbb6ba1799e625ff2c6be2379458a0010c2b8a236e8cc65dde0587f6b3d629",
-          "size": 93699
+          "sha256": "2ddf0f82cf2261d3d1d13cd748699f21079983b2698983b4eb74f3379417d543",
+          "size": 94675
         },
         {
           "path": "install.sh",
